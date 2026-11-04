@@ -1,0 +1,12 @@
+# Environment
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# Raw Inside Airbnb data: large, and holds host names and free text
+data/raw/
+
+# Local graft index (regenerate with `graft build`)
+/graft/
+/.ignore
