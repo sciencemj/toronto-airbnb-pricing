@@ -6,7 +6,7 @@
 
 **결과:** 숙소 특성으로 단기 시장 가격 변동의 72%, 월 단위 시장의 69%를 설명합니다. 두 시장 모두 프라이버시의 영향이 가장 크지만, 다른 특성은 시장에 따라 효과 차이가 크고 부호가 반대인 경우도 있습니다.
 
-→ [전체 분석 노트북](notebooks/toronto_airbnb_price_analysis.ipynb) (영어)
+→ [슬라이드형 결과 페이지](https://sciencemj.github.io/toronto-airbnb-pricing/report.html) · [전체 분석 노트북](notebooks/toronto_airbnb_price_analysis.ipynb) (영어)
 
 ## 주요 결과
 
@@ -43,7 +43,7 @@
 | 시장 | 숙소 수 | 가격 중앙값 | 수정 R² |
 |---|---:|---:|---:|
 | 단기 (28박 미만) | 7,759 | $320 | 0.720 |
-| 월 단위 (28–31박) | 8,411 | $118 | 0.686 |
+| 월 단위 (28–31박) | 8,411 | $118 | 0.685 |
 
 이 결과는 인과효과가 아닌 연관성이며, 수익이 아니라 호가를 설명합니다. 자세한 한계는 [노트북 마지막 절](notebooks/toronto_airbnb_price_analysis.ipynb)에 정리했습니다.
 
@@ -55,6 +55,9 @@
 │   ├── reference/    # 동네 → 권역 매핑
 │   └── processed/    # listings_clean.csv
 ├── notebooks/        # 전체 분석
+├── report.html       # 슬라이드형 결과 페이지
+├── report_assets/
+├── scripts/          # 페이지 데이터 생성
 ├── reports/
 │   ├── figures/
 │   ├── coefficients.csv

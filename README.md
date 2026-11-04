@@ -6,7 +6,7 @@ Regression analysis of 16,170 Toronto Airbnb listings. It estimates what each li
 
 **Result:** the features explain 72% of price variation in the short-term market and 69% in the monthly market. Privacy is the largest driver in both, but many other features differ widely between the markets, and some change sign.
 
-→ [Full analysis notebook](notebooks/toronto_airbnb_price_analysis.ipynb)
+→ [Scroll through the results](https://sciencemj.github.io/toronto-airbnb-pricing/report.html) · [Full analysis notebook](notebooks/toronto_airbnb_price_analysis.ipynb)
 
 ## Key findings
 
@@ -43,7 +43,7 @@ All effects above are significant at the 5% level and hold the other features co
 | Market | Listings | Median price | Adj. R² |
 |---|---:|---:|---:|
 | Short-term (under 28 nights) | 7,759 | $320 | 0.720 |
-| Monthly (28–31 nights) | 8,411 | $118 | 0.686 |
+| Monthly (28–31 nights) | 8,411 | $118 | 0.685 |
 
 These results are associations, not causal effects, and they describe asking prices rather than revenue. The [notebook's last section](notebooks/toronto_airbnb_price_analysis.ipynb) lists the limitations.
 
@@ -55,6 +55,9 @@ These results are associations, not causal effects, and they describe asking pri
 │   ├── reference/    # neighbourhood → region lookup
 │   └── processed/    # listings_clean.csv
 ├── notebooks/        # full analysis
+├── report.html       # scroll-through results page
+├── report_assets/
+├── scripts/          # builds the page data
 ├── reports/
 │   ├── figures/
 │   ├── coefficients.csv

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Drives Airbnb Prices in Toronto? — MJ Park</title>
+<meta name="description" content="A scroll-through regression analysis of 16,170 Toronto Airbnb listings across the short-term and monthly markets.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="What Drives Airbnb Prices in Toronto?">
+<meta property="og:description" content="A scroll-through regression analysis of 16,170 Toronto Airbnb listings across the short-term and monthly markets.">
+<meta property="og:type" content="article">
+<link rel="icon" href="https://sciencemj.github.io/assets/img/logomark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="report_assets/report.css">
+<script>
+  /* The saved theme and language are shared with sciencemj.github.io. */
+  (function () {
+    try {
+      var theme = localStorage.getItem('theme');
+      if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      if (localStorage.getItem('lang') === 'ko') document.documentElement.setAttribute('lang', 'ko');
+    } catch (error) {}
+  })();
+</script>
+</head>
+<body>
+
+<div class="bg-art" aria-hidden="true">
+  <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+  <span class="orb o4"></span><span class="orb o5"></span>
+  <span class="grain"></span>
+</div>
+<canvas id="dots" aria-hidden="true"></canvas>
+
+<a class="skip-link" href="#markets" data-i18n="skip"></a>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="https://sciencemj.github.io/" aria-label="MJ Park — home">
+      <span class="brand-mk">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g>
+          <rect x="22" y="22" width="9" height="58" rx="2.5" fill="#FFFFFF"/>
+          <rect x="34" y="46" width="9" height="34" rx="2.5" fill="#FFE2C0"/>
+          <rect x="46" y="36" width="9" height="44" rx="2.5" fill="#FFCBA0"/>
+          <rect x="58" y="46" width="9" height="34" rx="2.5" fill="#FFB994"/>
+          <rect x="70" y="22" width="9" height="58" rx="2.5" fill="#FFA982"/>
+        </g></svg>
+      </span>
+      <span class="brand-name">Science<span class="brand-accent">mj</span></span>
+    </a>
+    <div class="nav-right">
+      <a href="https://sciencemj.github.io/writing.html" class="nav-link" data-i18n="navWriting"></a>
+      <a href="https://sciencemj.github.io/projects.html" class="nav-link" data-i18n="navProjects"></a>
+      <button id="lang-toggle" class="icon-btn icon-btn--text"></button>
+      <button id="theme-toggle" class="icon-btn"></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+</nav>
+
+<main id="deck">
+
+  <section class="slide slide-cover" id="cover">
+    <div class="slide-in cover-grid">
+      <div>
+        <p class="post-meta" data-i18n="coverMeta"></p>
+        <h1 data-i18n-html="coverTitle"></h1>
+        <p class="lead" data-i18n="coverLead"></p>
+        <p class="hint" data-i18n="coverHint"></p>
+      </div>
+      <figure class="map-figure">
+        <div class="map" data-chart="map" data-anchor="map"></div>
+        <figcaption class="legend" data-legend></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide" id="markets">
+    <div class="slide-in">
+      <p class="post-meta" data-i18n="marketsMeta"></p>
+      <h2 data-i18n="marketsTitle"></h2>
+      <div class="two-up stage">
+        <div class="market-panel">
+          <p class="market-name market-short" data-i18n="short1"></p>
+          <p class="figure-number" data-value="shortPrice"></p>
+          <p class="note" data-value="shortNote"></p>
+          <div class="dot-hist" data-anchor="hist-short"></div>
+          <p class="hist-note"><span>$0</span><span data-i18n="dotNote"></span><span>$1,000+</span></p>
+        </div>
+        <div class="market-panel">
+          <p class="market-name market-monthly" data-i18n="monthly1"></p>
+          <p class="figure-number" data-value="monthlyPrice"></p>
+          <p class="note" data-value="monthlyNote"></p>
+          <div class="dot-hist" data-anchor="hist-monthly"></div>
+          <p class="hist-note"><span>$0</span><span data-i18n="dotNote"></span><span>$1,000+</span></p>
+        </div>
+      </div>
+      <p class="takeaway" data-i18n="marketsTake"></p>
+    </div>
+  </section>
+
+  <section class="slide" id="funnel">
+    <div class="slide-in">
+      <p class="post-meta" data-i18n="funnelMeta"></p>
+      <h2 data-i18n="funnelTitle"></h2>
+      <div class="chart stage" data-chart="funnel" data-label="funnelAlt"></div>
+    </div>
+  </section>
+
+  <section class="slide" id="predictors">
+    <div class="slide-in">
+      <p class="post-meta" data-i18n="varsMeta"></p>
+      <h2 data-i18n="varsTitle"></h2>
+      <ul class="predictors stage" data-list="predictors"></ul>
+      <p class="takeaway" data-i18n-html="varsTake"></p>
+    </div>
+  </section>
+
+  <section class="slide" id="correlation">
+    <div class="slide-in">
+      <p class="post-meta" data-i18n="corrMeta"></p>
+      <h2 data-i18n="corrTitle"></h2>
+      <div class="two-up stage">
+        <figure><figcaption class="market-name market-short" data-i18n="shortName"></figcaption>
+          <div class="chart" data-chart="heat" data-market="short" data-label="corrAlt"></div></figure>
+        <figure><figcaption class="market-name market-monthly" data-i18n="monthlyName"></figcaption>
+          <div class="chart" data-chart="heat" data-market="monthly" data-label="corrAlt"></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="checks">
+    <div class="slide-in">
+      <p class="post-meta" data-i18n="checksMeta"></p>
+      <h2 data-i18n="checksTitle"></h2>
+      <ol class="checks stage" data-list="checks"></ol>
+      <p class="takeaway" data-i18n="checksTake"></p>
+    </div>
+  </section>
+
+  <section class="slide" id="vif">
+    <div class="slide-in">
+      <p class="post-meta" data-i18n="vifMeta"></p>
+      <h2 data-i18n="vifTitle"></h2>
+      <div class="two-up stage">
+        <figure><figcaption class="market-name market-short" data-value="vifShort"></figcaption>
+          <div class="chart" data-chart="vif" data-market="short" data-label="vifAlt"></div></figure>
+        <figure><figcaption class="market-name market-monthly" data-value="vifMonthly"></figcaption>
+          <div class="chart" data-chart="vif" data-market="monthly" data-label="vifAlt"></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="residuals">
+    <div class="slide-in">
+      <p class="post-meta" data-i18n="residMeta"></p>
+      <h2 data-i18n="residTitle"></h2>
+      <div class="four-up stage">
+        <figure><figcaption class="market-name market-short" data-i18n="residScatterShort"></figcaption>
+          <div class="chart" data-chart="resid" data-market="short" data-label="residAlt"></div></figure>
+        <figure><figcaption class="market-name market-short" data-i18n="qqShort"></figcaption>
+          <div class="chart" data-chart="qq" data-market="short" data-label="qqAlt"></div></figure>
+        <figure><figcaption class="market-name market-monthly" data-i18n="residScatterMonthly"></figcaption>
+          <div class="chart" data-chart="resid" data-market="monthly" data-label="residAlt"></div></figure>
+        <figure><figcaption class="market-name market-monthly" data-i18n="qqMonthly"></figcaption>
+          <div class="chart" data-chart="qq" data-market="monthly" data-label="qqAlt"></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="fit">
+    <div class="slide-in">
+      <p class="post-meta" data-i18n="fitMeta"></p>
+      <h2 data-i18n="fitTitle"></h2>
+      <div class="chart stage" data-chart="fit" data-label="fitAlt"></div>
+      <p class="takeaway" data-i18n="fitTake"></p>
+    </div>
+  </section>
+
+  <section class="slide slide-break" id="findings">
+    <div class="slide-in">
+      <h2 data-i18n="breakTitle"></h2>
+      <ol class="break-list" data-list="breakList"></ol>
+    </div>
+  </section>
+
+  <section class="slide" id="privacy">
+    <div class="slide-in">
+      <p class="post-meta" data-i18n="privacyMeta"></p>
+      <h2 data-i18n="privacyTitle"></h2>
+      <div class="legend" data-legend></div>
+      <div class="chart stage" data-chart="bars" data-terms="common" data-label="privacyAlt"></div>
+    </div>
+  </section>
+
+  <section class="slide" id="location">
+    <div class="slide-in">
+      <p class="post-meta" data-i18n="locationMeta"></p>
+      <h2 data-i18n="locationTitle"></h2>
+      <div class="legend" data-legend></div>
+      <div class="chart stage" data-chart="curve" data-label="locationAlt"></div>
+      <p class="takeaway" data-value="locationTake"></p>
+    </div>
+  </section>
+
+  <section class="slide" id="differences">
+    <div class="slide-in">
+      <p class="post-meta" data-i18n="diffMeta"></p>
+      <h2 data-i18n="diffTitle"></h2>
+      <div class="legend" data-legend></div>
+      <div class="chart stage" data-chart="bars" data-terms="differ" data-label="diffAlt"></div>
+      <p class="takeaway" data-i18n="diffTake"></p>
+    </div>
+  </section>
+
+  <section class="slide" id="why">
+    <div class="slide-in">
+      <p class="post-meta" data-i18n="whyMeta"></p>
+      <h2 data-i18n="whyTitle"></h2>
+      <div class="two-up stage">
+        <div class="market-panel" data-why="short"></div>
+        <div class="market-panel" data-why="monthly"></div>
+      </div>
+      <p class="takeaway" data-i18n="whyTake"></p>
+    </div>
+  </section>
+
+  <section class="slide" id="hosts">
+    <div class="slide-in">
+      <p class="post-meta" data-i18n="hostsMeta"></p>
+      <h2 data-i18n="hostsTitle"></h2>
+      <ul class="moves stage" data-list="moves"></ul>
+    </div>
+  </section>
+
+  <section class="slide" id="airbnb">
+    <div class="slide-in">
+      <p class="post-meta" data-i18n="airbnbMeta"></p>
+      <h2 data-i18n="airbnbTitle"></h2>
+      <div class="two-up stage playbooks">
+        <div><p class="market-name market-short" data-i18n="shortName"></p><ul data-list="playShort"></ul></div>
+        <div><p class="market-name market-monthly" data-i18n="monthlyName"></p><ul data-list="playMonthly"></ul></div>
+      </div>
+      <p class="takeaway" data-i18n="airbnbTake"></p>
+    </div>
+  </section>
+
+  <section class="slide" id="limits">
+    <div class="slide-in">
+      <p class="post-meta" data-i18n="limitsMeta"></p>
+      <h2 data-i18n="limitsTitle"></h2>
+      <ul class="limits stage" data-list="limits"></ul>
+    </div>
+  </section>
+
+  <section class="slide" id="model">
+    <div class="slide-in">
+      <p class="post-meta" data-i18n="modelMeta"></p>
+      <h2 data-i18n="modelTitle"></h2>
+      <div class="two-up stage">
+        <div class="equation" data-equation="short"></div>
+        <div class="equation" data-equation="monthly"></div>
+      </div>
+      <p class="note" data-i18n="modelNote"></p>
+    </div>
+  </section>
+
+  <section class="slide slide-close" id="close">
+    <div class="slide-in cover-grid">
+      <div>
+        <h2 data-i18n="closeTitle"></h2>
+        <ul class="close-list" data-list="closeList"></ul>
+        <p class="close-links">
+          <a href="https://github.com/sciencemj/toronto-airbnb-pricing/blob/main/notebooks/toronto_airbnb_price_analysis.ipynb" data-i18n="linkNotebook"></a>
+          <a href="https://github.com/sciencemj/toronto-airbnb-pricing" data-i18n="linkRepo"></a>
+          <a href="reports/toronto_airbnb_slides.pdf" data-i18n="linkSlides"></a>
+          <a href="reports/coefficients.csv" data-i18n="linkData"></a>
+        </p>
+        <p class="note" data-i18n="closeNote"></p>
+      </div>
+      <figure class="map-figure">
+        <div class="map" data-chart="map" data-anchor="map-end"></div>
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<div class="pager">
+  <button id="prev-slide" class="icon-btn"></button>
+  <span id="counter" aria-live="polite"></span>
+  <button id="next-slide" class="icon-btn"></button>
+</div>
+<div id="tooltip" role="status"></div>
+
+<noscript><p class="noscript">This page draws its charts with JavaScript. The <a href="https://github.com/sciencemj/toronto-airbnb-pricing/blob/main/notebooks/toronto_airbnb_price_analysis.ipynb">analysis notebook</a> has the same results.</p></noscript>
+
+<script src="report_assets/data.js"></script>
+<script src="report_assets/report.js"></script>
+<script src="https://sciencemj.github.io/embed/footer.js" defer></script>
+</body>
+</html>
