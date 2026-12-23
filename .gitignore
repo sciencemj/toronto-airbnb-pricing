@@ -10,3 +10,6 @@ data/raw/
 # Local graft index (regenerate with `graft build`)
 /graft/
 /.ignore
+
+# Project 2 team files, course material and host-level tables stay local
+/project2/

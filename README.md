@@ -8,6 +8,8 @@ Regression analysis of 16,170 Toronto Airbnb listings. It estimates what each li
 
 → [Scroll through the results](https://sciencemj.github.io/toronto-airbnb-pricing/report.html) · [Full analysis notebook](notebooks/toronto_airbnb_price_analysis.ipynb)
 
+**Follow-up:** [Project 2](#project-2-predicting-superhosts) uses the same data to predict which hosts are Superhosts.
+
 ## Key findings
 
 ![Effect of listing features on price by market, with 95% confidence intervals](reports/figures/effects_by_market.png)
@@ -47,6 +49,29 @@ All effects above are significant at the 5% level and hold the other features co
 
 These results are associations, not causal effects, and they describe asking prices rather than revenue. The [notebook's last section](notebooks/toronto_airbnb_price_analysis.ipynb) lists the limitations.
 
+## Project 2: Predicting Superhosts
+
+A classification follow-up on the same June 2026 snapshot: given a listing's details, is its host a Superhost? Five models were tuned and compared on 22,197 listings and 134 predictors, using the same five stratified folds.
+
+**Result:** Random Forest is the most accurate at 84.9%, 19 points above always predicting "not a Superhost" (65.9%). For hosts the model has never seen, expect about 81%.
+
+→ [Full analysis notebook](notebooks/toronto_superhost_prediction.ipynb)
+
+![Accuracy of each model on a random split and on unseen hosts](reports/figures/superhost_unseen_hosts.png)
+
+| Model | Selected setting | 5-fold CV accuracy | Accuracy on unseen hosts |
+|---|---|---:|---:|
+| **Random Forest** | 200 trees | **84.9%** | **81.4%** |
+| SVM | RBF, C = 1, γ = 0.01 | 83.2% | 79.3% |
+| Neural network | 1 hidden layer, 100 nodes | 82.9% | 79.6% |
+| Decision tree | depth 7 | 81.6% | 80.2% |
+| Logistic regression | – | 79.8% | 78.1% |
+| Baseline (majority class) | – | 65.9% | 65.1% |
+
+- **Unseen hosts are harder.** All listings of a host share one label, so a random split lets a model recognise hosts. The last column comes from a single 70/30 split that keeps each host on one side only.
+- **Resampling did not help.** Down-sampling raised Random Forest recall from 71.5% to 83.9% but cost 1.7 points of accuracy, so the final model keeps the original 34:66 class ratio.
+- **Prediction, not cause.** Reviews and occupancy rank highest, but they are close to the Superhost criteria and may also rise because of the badge.
+
 ## Repository
 
 ```
@@ -54,7 +79,7 @@ These results are associations, not causal effects, and they describe asking pri
 │   ├── raw/          # Inside Airbnb files (not tracked)
 │   ├── reference/    # neighbourhood → region lookup
 │   └── processed/    # listings_clean.csv
-├── notebooks/        # full analysis
+├── notebooks/        # price analysis, Superhost prediction
 ├── report.html       # scroll-through results page
 ├── report_assets/
 ├── scripts/          # builds the page data
@@ -81,8 +106,12 @@ uv run jupyter-execute --inplace toronto_airbnb_price_analysis.ipynb
 
 This regenerates `data/processed/listings_clean.csv`, `reports/coefficients.csv` and all figures. If that snapshot is no longer available, the committed notebook still shows every output.
 
+For Project 2, run `toronto_superhost_prediction.ipynb` the same way. It reads the same `listings.csv` and regenerates its figure; the run takes about 20 minutes on a 10-core machine.
+
 ## Background
 
 This project began as a two-person team assignment for Business Analytics II at Korea University (Fall 2026). The notebook here is my solo rewrite. It keeps the team's research design (market split, cleaning rules and model specification) and reproduces the team's final sample and coefficients. The slides are from the team's class presentation.
+
+Project 2 was the second team assignment in the same course. The notebook here was rewritten from scratch for this repository: the code and text are new, while the feature rules, model choices and evaluation design come from the team's work, and it reproduces the team's results.
 
 Data: [Inside Airbnb](https://insideairbnb.com/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
