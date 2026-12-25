@@ -85,8 +85,7 @@
 ├── scripts/          # 페이지 데이터 생성
 ├── reports/
 │   ├── figures/
-│   ├── coefficients.csv
-│   └── toronto_airbnb_slides.pdf
+│   └── coefficients.csv
 ├── pyproject.toml
 └── uv.lock
 ```
@@ -110,7 +109,7 @@ uv run jupyter-execute --inplace toronto_airbnb_price_analysis.ipynb
 
 ## 프로젝트 배경
 
-이 프로젝트는 고려대학교 Business Analytics II(2026년 가을) 2인 팀 과제에서 출발했습니다. 이 레포의 노트북은 제가 혼자 다시 작성한 것입니다. 팀의 연구 설계(시장 분리, 정제 규칙, 모델 명세)를 유지했고, 팀의 최종 표본과 계수를 동일하게 재현합니다. 슬라이드는 팀의 수업 발표 자료입니다.
+이 프로젝트는 고려대학교 Business Analytics II(2026년 가을) 2인 팀 과제에서 출발했습니다. 이 레포의 노트북은 제가 혼자 다시 작성한 것입니다. 팀의 연구 설계(시장 분리, 정제 규칙, 모델 명세)를 유지했고, 팀의 최종 표본과 계수를 동일하게 재현합니다.
 
 프로젝트 2는 같은 수업의 두 번째 팀 과제입니다. 이 레포의 노트북은 공개용으로 처음부터 다시 작성한 것입니다. 코드와 설명은 새로 썼고, 변수 규칙·모델 선택·평가 설계는 팀의 작업을 따랐으며, 팀의 결과를 동일하게 재현합니다.
 

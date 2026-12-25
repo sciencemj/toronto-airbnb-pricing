@@ -13,3 +13,6 @@ data/raw/
 
 # Project 2 team files, course material and host-level tables stay local
 /project2/
+
+# Project 1 team slides stay local
+/reports/toronto_airbnb_slides.pdf

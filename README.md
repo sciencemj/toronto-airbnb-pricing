@@ -85,8 +85,7 @@ A classification follow-up on the same June 2026 snapshot: given a listing's det
 ├── scripts/          # builds the page data
 ├── reports/
 │   ├── figures/
-│   ├── coefficients.csv
-│   └── toronto_airbnb_slides.pdf
+│   └── coefficients.csv
 ├── pyproject.toml
 └── uv.lock
 ```
@@ -110,7 +109,7 @@ For Project 2, run `toronto_superhost_prediction.ipynb` the same way. It reads t
 
 ## Background
 
-This project began as a two-person team assignment for Business Analytics II at Korea University (Fall 2026). The notebook here is my solo rewrite. It keeps the team's research design (market split, cleaning rules and model specification) and reproduces the team's final sample and coefficients. The slides are from the team's class presentation.
+This project began as a two-person team assignment for Business Analytics II at Korea University (Fall 2026). The notebook here is my solo rewrite. It keeps the team's research design (market split, cleaning rules and model specification) and reproduces the team's final sample and coefficients.
 
 Project 2 was the second team assignment in the same course. The notebook here was rewritten from scratch for this repository: the code and text are new, while the feature rules, model choices and evaluation design come from the team's work, and it reproduces the team's results.
 

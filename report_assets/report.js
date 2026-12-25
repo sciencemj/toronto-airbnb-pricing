@@ -95,7 +95,7 @@
       modelNote: 'Distance is km to the CN Tower. HC3 robust standard errors. A coefficient b means a (e^b − 1) × 100 percent change in price.',
       moreTerms: '+ {n} more terms: amenities, reviews, host, region, property type',
       closeTitle: 'What to take away', ct1: 'Privacy comes first', ct2: 'Two markets, two sets of values', ct3: 'Act by segment',
-      linkNotebook: 'Analysis notebook', linkRepo: 'GitHub repository', linkSlides: 'Original slides (PDF)', linkData: 'All coefficients (CSV)',
+      linkNotebook: 'Analysis notebook', linkRepo: 'GitHub repository', linkData: 'All coefficients (CSV)',
       closeNote: 'Began as a two-person team project in Business Analytics II at Korea University. Data from Inside Airbnb, Toronto snapshot of 15 June 2026.',
       themeDark: 'Switch to dark theme', themeLight: 'Switch to light theme', langLabel: '한국어로 보기',
       prev: 'Previous slide', next: 'Next slide'
@@ -169,7 +169,7 @@
       modelNote: '거리는 CN 타워까지의 km입니다. HC3 강건 표준오차를 썼습니다. 계수 b는 가격이 (e^b − 1) × 100% 변한다는 뜻입니다.',
       moreTerms: '+ 나머지 {n}개 항: 편의시설, 리뷰, 호스트, 권역, 건물 유형',
       closeTitle: '핵심 정리', ct1: '프라이버시가 먼저', ct2: '두 시장, 서로 다른 가치', ct3: '시장에 맞게 움직이기',
-      linkNotebook: '분석 노트북', linkRepo: 'GitHub 레포', linkSlides: '원본 슬라이드 (PDF)', linkData: '전체 계수 (CSV)',
+      linkNotebook: '분석 노트북', linkRepo: 'GitHub 레포', linkData: '전체 계수 (CSV)',
       closeNote: '고려대학교 Business Analytics II 2인 팀 과제에서 출발한 프로젝트입니다. 데이터는 Inside Airbnb 토론토 2026년 6월 15일 스냅샷입니다.',
       themeDark: '어두운 테마로 전환', themeLight: '밝은 테마로 전환', langLabel: 'View in English',
       prev: '이전 슬라이드', next: '다음 슬라이드'
